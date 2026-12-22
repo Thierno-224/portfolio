@@ -23,40 +23,17 @@
         >
       </div>
     </div>
-    <div class="illustration" aria-hidden="true">
-      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 600 480" fill="none">
-        <g stroke="currentColor">
-          <path
-            d="M75 132C99 35 301 5 467 103S607 355 488 411 100 429 42 307Q9 247 61 188"
-            stroke-dasharray="4 7"
-            opacity=".53"
-          />
-          <path
-            d="M134 56h14m-7-7v14M42 298h11m-5.5-5.5v11M469 43h13m-6.5-6.5v13M551 270h16m-8-8v16M378 463h11m-5.5-5.5v11"
-            stroke-width="2.25"
-            stroke-linecap="round"
-          />
-        </g>
-        <g fill="currentColor">
-          <circle cx="72" cy="219" r="4" />
-          <circle cx="428" cy="74" r="3" />
-          <circle cx="540" cy="341" r="3" />
-          <circle cx="162" cy="401" r="4.25" />
-        </g>
-      </svg>
+    <div class="portrait">
       <img
-        src="images/atelier.webp"
-        srcset="
-          images/atelier-750.webp   750w,
-          images/atelier-1080.webp 1080w,
-          images/atelier.webp      1500w
-        "
-        sizes="(max-width: 480px) 94vw, (max-width: 767px) 448px, (max-width: 1377px) 47vw, 641px"
-        width="1500"
-        height="1200"
+        src="images/thierno-mawiatou-bah.webp"
+        alt="Portrait de {{ profile.name }}"
+        width="864"
+        height="945"
         fetchpriority="high"
-        alt=""
       />
+      <span class="code-mark" aria-hidden="true">
+        <svg appIcon="code-xml"></svg>
+      </span>
     </div>
   </div>
 </section>

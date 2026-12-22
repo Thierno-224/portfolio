@@ -30,38 +30,65 @@ h1 {
 .actions {
   margin-top: 2.35rem;
 }
-.illustration {
-  width: 115%;
-  margin-left: -6%;
+.portrait {
   position: relative;
   isolation: isolate;
-  color: var(--art-ink);
+  width: min(76%, 27rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  margin-left: 8%;
 }
-.illustration::before {
+.portrait::before,
+.portrait::after {
   content: '';
   position: absolute;
-  inset: -15%;
-  background: radial-gradient(var(--grid) 0.85px, transparent 1.15px) center / 20px 20px;
-  mask-image: radial-gradient(ellipse, black 5%, transparent 72%);
-}
-.illustration::after {
-  content: '';
-  position: absolute;
-  width: 66%;
-  height: 13%;
-  bottom: 6%;
-  left: 18%;
-  transform: rotate(8deg);
-  background: var(--shadow);
-  filter: blur(20px);
-  border-radius: 50%;
   z-index: -1;
 }
-img {
+.portrait::before {
+  inset: -18%;
+  background: radial-gradient(var(--grid) 1px, transparent 1.2px) center / 18px 18px;
+  mask-image: radial-gradient(ellipse, black 44%, transparent 72%);
+}
+.portrait::after {
+  inset: -4%;
+  border-radius: 50%;
+  border: 1.5px solid var(--art-ink);
+  border-left-color: transparent;
+  border-right-color: transparent;
+  transform: rotate(38deg);
+}
+.portrait img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  position: relative;
-  filter: drop-shadow(0 13px 10px var(--art-shadow));
-  animation: float-in 0.75s ease-out;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border: clamp(5px, 0.6vw, 9px) solid var(--surface);
+  border-radius: 50%;
+  box-shadow:
+    0 16px 40px var(--art-shadow),
+    0 2px 6px var(--art-shadow);
+  animation: float-in 0.6s ease-out;
+}
+.code-mark {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 8%;
+  left: 3%;
+  width: 18%;
+  aspect-ratio: 1;
+  color: white;
+  background: linear-gradient(145deg, #7971ff, var(--button) 65%);
+  border: 2px solid #ffffff80;
+  border-radius: 26%;
+  box-shadow: 0 8px 18px var(--shadow);
+  transform: rotate(-9deg);
+}
+.code-mark svg {
+  width: 62%;
+  height: 62%;
 }
 @keyframes float-in {
   from {
@@ -80,19 +107,21 @@ img {
     padding-inline: 0.88rem;
     font-size: 0.86rem;
   }
-  .illustration {
-    width: 124%;
-    margin-left: -11%;
+  .portrait {
+    width: 86%;
   }
   h1 {
     font-size: 6.25vw;
   }
 }
 @media (width < 48rem) {
+  section {
+    background: radial-gradient(ellipse 75% 38% at 50% 76%, var(--halo), transparent 95%);
+  }
   .hero {
     grid-template-columns: 1fr;
-    padding-block: 3.35rem 1.25rem;
-    gap: 2.25rem;
+    padding-block: 3rem;
+    gap: 3rem;
   }
   h1 {
     font-size: clamp(2.5rem, 12.25vw, 4.35rem);
@@ -101,9 +130,8 @@ img {
   .role {
     font-size: clamp(1.085rem, 4.78vw, 1.45rem);
   }
-  .illustration {
-    width: min(106%, 28rem);
-    justify-self: center;
+  .portrait {
+    width: min(73%, 18rem);
     margin: 0;
   }
   .actions {
