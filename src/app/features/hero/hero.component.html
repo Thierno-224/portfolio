@@ -1,0 +1,62 @@
+<section id="accueil" tabindex="-1" aria-labelledby="name">
+  <div class="page-width hero">
+    <div class="relative z-10">
+      <p class="greeting flex items-center gap-3 font-mono font-medium text-accent">
+        <span class="h-[2px] w-8 bg-accent" aria-hidden="true"></span>Bonjour, je suis
+      </p>
+      <h1 id="name">
+        {{ profile.firstName }} <br />{{ profile.restOfName
+        }}<span aria-hidden="true" class="text-accent">.</span>
+      </h1>
+      <p class="role font-semibold">
+        {{ profile.role }} <span class="whitespace-nowrap text-accent">{{ profile.stack }}</span>
+      </p>
+      <p class="mt-4 flex items-center gap-2 text-[1.05rem] text-muted">
+        <svg appIcon="map-pin" class="size-[19px]"></svg> {{ profile.city }}, {{ profile.country }}
+      </p>
+      <div class="actions flex flex-wrap gap-3.5">
+        <a class="button primary" href="#projets"
+          >Voir mes projets <svg appIcon="arrow-down" class="size-[19px]"></svg
+        ></a>
+        <a class="button secondary" [href]="profile.resume" download
+          ><svg appIcon="download" class="size-[18px]"></svg>Télécharger mon CV</a
+        >
+      </div>
+    </div>
+    <div class="illustration" aria-hidden="true">
+      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 600 480" fill="none">
+        <g stroke="currentColor">
+          <path
+            d="M75 132C99 35 301 5 467 103S607 355 488 411 100 429 42 307Q9 247 61 188"
+            stroke-dasharray="4 7"
+            opacity=".53"
+          />
+          <path
+            d="M134 56h14m-7-7v14M42 298h11m-5.5-5.5v11M469 43h13m-6.5-6.5v13M551 270h16m-8-8v16M378 463h11m-5.5-5.5v11"
+            stroke-width="2.25"
+            stroke-linecap="round"
+          />
+        </g>
+        <g fill="currentColor">
+          <circle cx="72" cy="219" r="4" />
+          <circle cx="428" cy="74" r="3" />
+          <circle cx="540" cy="341" r="3" />
+          <circle cx="162" cy="401" r="4.25" />
+        </g>
+      </svg>
+      <img
+        src="images/atelier.webp"
+        srcset="
+          images/atelier-750.webp   750w,
+          images/atelier-1080.webp 1080w,
+          images/atelier.webp      1500w
+        "
+        sizes="(max-width: 480px) 94vw, (max-width: 767px) 448px, (max-width: 1377px) 47vw, 641px"
+        width="1500"
+        height="1200"
+        fetchpriority="high"
+        alt=""
+      />
+    </div>
+  </div>
+</section>

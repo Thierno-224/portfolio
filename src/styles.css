@@ -1,0 +1,193 @@
+@import 'tailwindcss' source('./app');
+@import './styles/theme.css';
+@import './styles/typography.css';
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--header-height);
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans antialiased;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  button {
+    cursor: pointer;
+  }
+  a,
+  button {
+    /* Au changement de thème, le texte et son fond doivent changer ensemble. */
+    transition:
+      box-shadow 0.18s,
+      transform 0.18s;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  section[tabindex='-1']:focus {
+    outline: 0;
+  }
+  ::selection {
+    background: #d6d4ff;
+    color: #151334;
+  }
+}
+@layer components {
+  .skip {
+    position: fixed;
+    top: 0.75rem;
+    left: 1rem;
+    transform: translateY(-200%);
+    z-index: 40;
+    background: var(--surface);
+    padding: 0.75rem;
+  }
+  .skip:focus {
+    transform: none;
+  }
+  .page-width {
+    width: min(86%, 74rem);
+    margin-inline: auto;
+  }
+  main {
+    counter-reset: section;
+  }
+  .section-title {
+    @apply flex items-center gap-4 text-[clamp(2rem,3vw,2.65rem)] font-bold leading-tight tracking-[-.045em];
+    counter-increment: section;
+  }
+  .section-title::before {
+    @apply font-mono text-lg font-medium tracking-tight text-accent;
+    content: counter(section, decimal-leading-zero) '.' / '';
+  }
+  .skills li:not(:last-child)::after {
+    content: ',';
+    margin-right: 0.375rem;
+  }
+  .section-space {
+    padding-block: clamp(3.75rem, 6.8vw, 6.25rem);
+  }
+  .band {
+    background: var(--band);
+    border-block: 1px solid var(--line);
+  }
+  .copy {
+    color: var(--muted);
+    font-size: clamp(1rem, 1.22vw, 1.1rem);
+    line-height: 1.85;
+  }
+  .copy strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .subheading {
+    font-weight: 680;
+    letter-spacing: -0.03em;
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.4rem;
+    line-height: 1.35;
+    font-weight: 600;
+    font-size: 0.965rem;
+    letter-spacing: -0.015em;
+    border: 1px solid transparent;
+    border-radius: 0.725rem;
+  }
+  .primary {
+    background: var(--button);
+    color: white;
+    box-shadow:
+      0 6px 15px #3932d426,
+      inset 0 1px #ffffff30;
+  }
+  .primary:hover {
+    background: #4034c8;
+    box-shadow: 0 8px 20px #3932d437;
+    transform: translateY(-2px);
+  }
+  .secondary {
+    border-color: var(--outline);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 2px 4px #0e123005;
+  }
+  .secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .icon-button,
+  .icon-tile {
+    width: 44px;
+    height: 44px;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+  }
+  .icon-button {
+    border-radius: 50%;
+  }
+  .icon-button:hover,
+  .icon-tile {
+    background: var(--soft);
+    color: var(--accent);
+  }
+  .icon-tile {
+    border-radius: 0.875rem;
+    width: 52px;
+    height: 52px;
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 65rem) {
+    .page-width {
+      width: 90%;
+    }
+  }
+  @media (width < 48rem) {
+    .page-width {
+      width: 88%;
+    }
+    .button {
+      min-height: 3rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

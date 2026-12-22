@@ -1,0 +1,63 @@
+{
+  "name": "portfolio",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "node scripts/build.mjs",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false",
+    "test:coverage": "npm test -- --coverage",
+    "lint": "eslint src cypress cypress.config.ts && tsc -p cypress/tsconfig.json --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:open": "node scripts/e2e.mjs --open"
+  },
+  "private": true,
+  "packageManager": "npm@11.19.1",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@eslint/js": "^10.0.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.12.0",
+    "@vitest/coverage-v8": "^5.0.0",
+    "angular-eslint": "^22.8.0",
+    "axe-core": "^4.11.0",
+    "cypress": "^16.6.0",
+    "eslint": "^10.0.0",
+    "jsdom": "^31.0.0",
+    "postcss": "^8.5.0",
+    "prettier": "^3.8.1",
+    "sirv": "^3.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^5.0.0"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "allowScripts": {
+    "cypress": true,
+    "@parcel/watcher": true,
+    "esbuild": true,
+    "lmdb": true,
+    "msgpackr-extract": true
+  }
+}

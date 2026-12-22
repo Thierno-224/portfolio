@@ -1,0 +1,74 @@
+<main>
+  <app-hero />
+
+  <section id="a-propos" tabindex="-1" class="band">
+    <div class="page-width grid items-center gap-8 py-16 md:grid-cols-2 md:gap-14 lg:py-20">
+      <div>
+        <h2 class="section-title">À propos</h2>
+        <p class="copy mt-6">
+          Basé à <strong>{{ profile.city }}</strong>, je crée des applications web avec
+          <strong>Java et Spring Boot</strong> côté serveur et <strong>Angular</strong> côté
+          interface.
+        </p>
+        <p class="copy mt-4">
+          Mon projet MicroCRM porte sur la conteneurisation avec Docker, l’intégration continue et
+          l’analyse de sécurité.
+        </p>
+      </div>
+      <img class="city w-full" src="images/lyon.svg" width="560" height="270" alt="" />
+    </div>
+  </section>
+
+  <section id="competences" tabindex="-1" class="page-width section-space">
+    <h2 class="section-title">Compétences techniques</h2>
+    <div class="mt-10 grid gap-8 md:grid-cols-3">
+      @for (group of skillGroups; track group.title) {
+        <div class="flex items-start gap-4">
+          <div class="icon-tile"><svg [appIcon]="group.icon"></svg></div>
+          <div>
+            <h3 class="subheading">{{ group.title }}</h3>
+            <ul class="skills mt-2 flex flex-wrap gap-y-1 text-[.98rem] text-muted">
+              @for (skill of group.skills; track skill) {
+                <li>{{ skill }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section id="projets" tabindex="-1" class="band">
+    <div class="page-width section-space">
+      <h2 class="section-title">Projets</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        @for (project of projects; track project.name) {
+          <app-project-card [project]="project" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-education [entries]="education" />
+
+  <section
+    id="cv"
+    tabindex="-1"
+    class="page-width flex flex-wrap items-center justify-between gap-6 py-12"
+  >
+    <div class="flex items-center gap-4">
+      <div class="icon-tile"><svg appIcon="file-text"></svg></div>
+      <h2 class="text-2xl font-bold tracking-tight">Curriculum vitæ</h2>
+    </div>
+    <div class="flex flex-wrap items-center gap-6">
+      <a class="text-link" [href]="profile.resume" target="_blank" rel="noopener">
+        Consulter le PDF <svg appIcon="arrow-up-right" class="size-[18px]"></svg>
+      </a>
+      <a class="button secondary" [href]="profile.resume" download>
+        <svg appIcon="download" class="size-[18px]"></svg>Télécharger mon CV
+      </a>
+    </div>
+  </section>
+
+  <app-contact />
+</main>

@@ -1,0 +1,60 @@
+<svg viewBox="0 0 560 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Fourvière et les quais de Saône à Lyon</title>
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#dfdfff"/><stop offset="1" stop-color="#efefff"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#adb0f6"/><stop offset="1" stop-color="#dfdfff"/>
+    </linearGradient>
+    <linearGradient id="hill">
+      <stop stop-color="#e6e9ff"/><stop offset="1" stop-color="#cccffd"/>
+    </linearGradient>
+    <pattern id="windows" width="9" height="10" patternUnits="userSpaceOnUse">
+      <path d="M3 2v5" stroke="#8988dc" stroke-width="2.4"/>
+    </pattern>
+    <g id="house" stroke="#8585d7" stroke-width="1.2">
+      <path d="M0 0h35v61H0z" fill="#e1e3ff"/>
+      <path d="M-2 0 4-8h26l7 8Z" fill="#9291e0"/>
+      <path d="M7-5v-8h4v8" fill="#b0b3f2"/>
+      <path d="M0 3h35v57H0z" stroke="none" fill="url(#windows)"/>
+    </g>
+    <g id="tower" stroke="#7475c9" stroke-width="1.25" fill="#d0d2ff">
+      <path d="M1 56V10h13v46M0 10 7.5-2 15 10v2H0z"/>
+      <path d="M1 24h13m-13 3h13m-13 5h13M7.5-2v-8m-3 3h6M4 20v-4m3.5 4v-4m3.5 4v-4M5 46V36m5 10V36" />
+    </g>
+    <g id="tree"><path d="M0 0v-26" stroke="#6567c3" stroke-width="2"/><ellipse cy="-27" rx="7" ry="15" fill="#8e8ee1"/><path d="M0-12v-27" stroke="#7677cf"/></g>
+    <path id="arch" fill="#8e8ee5" fill-rule="evenodd" d="M0 0h108v38h-6C99-2 9-2 6 38H0Z"/>
+  </defs>
+  <circle cx="297" cy="116" r="104" fill="url(#sun)" />
+  <g stroke="#b6b9f4" stroke-linecap="round" stroke-width="1.6">
+    <path d="M52 73h56q1-14 15-12 8-18 25-8 9-1 12 10h33m-81 10h25m-73 7h30M412 49h26q5-11 13-9 12-15 25 0 13-1 15 9h33m-51 8h30M172 94h49"/>
+    <path d="M238 45q5-2 9 4 2-6 10-7m-55 27q6-1 9 4 2-7 11-7m176 27q5-1 8 4 2-6 9-6" stroke="#7e7bce"/>
+  </g>
+  <path d="M12 211V193l41-14 33-14 34 1 36-12 27 3 35-6 30-18 24-19 28-5 41-15 44 14 35 5 22 15 23 3 43 26 39 42v19Z" fill="url(#hill)"/>
+  <g stroke="#8181d7" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M279 110q11-20 13-52v-7h4v7q2 32 13 52h-7q-8-17-16 0zM281 99h26m-21-15h16m-14-14h12m-12-10h12m-12-4h12m-6-4V29m-2 16h4m-7 49 10-9m-1 9-8-9" />
+    <path d="M322 105V78l9-10h51l9 9v35Z" fill="#a2a3ed"/>
+    <path d="M329 74h54v36h-54z" fill="#dbdeff"/>
+    <path d="M335 102V84q4-9 8 0v18m4 0V84q4-9 8 0v18m4 0V84q4-9 8 0v18M330 95h51"/>
+    <use href="#tower" x="318" y="51"/><use href="#tower" x="373" y="51"/>
+    <path d="M313 106h82v5h-82z" fill="#7778ce"/>
+  </g>
+  <path d="M36 202q52-29 133-30 52-6 106-45 22-20 57-10 37-6 52 3 57-1 140 71l18 25H18Z" fill="url(#mist)"/>
+  <path d="M252 162h49v-22h40v-11h42v8h41v25h48v38H252z" fill="url(#windows)"/>
+  <g fill="#c6caff" stroke="#8181d0" stroke-width="1.4">
+    <path d="M89 183v-55l10-25 10 25v55M91 130h16m-16 4h16m-8-31V88m-4 63v-11m8 11v-11M119 193v-39h32v39"/>
+    <path d="M160 186v-59l14-17 13 17v59m-26-52h25m-12-24V98m-7 45v12m7-12v12m6-12v12"/>
+  </g>
+  <use href="#house" x="42" y="174"/><use href="#house" x="80" y="162"/>
+  <use href="#house" x="116" y="155"/><use href="#house" x="152" y="170"/>
+  <use href="#house" x="188" y="155"/><use href="#house" x="224" y="165"/>
+  <use href="#house" x="260" y="176"/><use href="#house" x="300" y="160"/>
+  <use href="#house" x="336" y="152"/><use href="#house" x="372" y="165"/>
+  <use href="#house" x="408" y="154"/><use href="#house" x="444" y="168"/><use href="#house" x="480" y="174"/>
+  <use href="#tree" x="35" y="215"/><use href="#tree" x="49" y="218"/><use href="#tree" x="188" y="216"/><use href="#tree" x="195" y="222"/><use href="#tree" x="399" y="212"/><use href="#tree" x="502" y="216"/><use href="#tree" x="520" y="221"/>
+  <path fill="#f3f5ff" d="M63 198h432v35H63z"/>
+  <use href="#arch" x="63" y="194"/><use href="#arch" x="171" y="194"/><use href="#arch" x="279" y="194"/><use href="#arch" x="387" y="194"/>
+  <path d="M11 231h538M54 193h451M56 189h447M59 186h441" stroke="#7373c9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M47 238h98m10 0h69m64 0h124m28 0h62m-390 7h56m12 0h14m-41 8h63m18-8h100m5 8h35m12-8h85m-32 8h-30M271 259h42" stroke="#a8abe9" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,133 @@
+section {
+  position: relative;
+  overflow: clip;
+  background: radial-gradient(ellipse 52% 85% at 79% 49%, var(--halo), transparent 90%);
+}
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  min-height: clamp(35rem, 45vw, 43rem);
+  padding-block: clamp(3.5rem, 4.7vw, 5.25rem);
+}
+.greeting {
+  font-size: clamp(0.94rem, 1.26vw, 1.125rem);
+  letter-spacing: -0.03em;
+}
+h1 {
+  margin-block: 1.25rem 1.5rem;
+  letter-spacing: -0.051em;
+  font-size: clamp(3.35rem, 6.04vw, 5.55rem);
+  line-height: 1.04;
+  font-weight: 760;
+}
+.role {
+  font-size: clamp(1.18rem, 1.88vw, 1.76rem);
+  line-height: 1.36;
+  letter-spacing: -0.036em;
+}
+.actions {
+  margin-top: 2.35rem;
+}
+.illustration {
+  width: 115%;
+  margin-left: -6%;
+  position: relative;
+  isolation: isolate;
+  color: var(--art-ink);
+}
+.illustration::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(var(--grid) 0.85px, transparent 1.15px) center / 20px 20px;
+  mask-image: radial-gradient(ellipse, black 5%, transparent 72%);
+}
+.illustration::after {
+  content: '';
+  position: absolute;
+  width: 66%;
+  height: 13%;
+  bottom: 6%;
+  left: 18%;
+  transform: rotate(8deg);
+  background: var(--shadow);
+  filter: blur(20px);
+  border-radius: 50%;
+  z-index: -1;
+}
+img {
+  width: 100%;
+  position: relative;
+  filter: drop-shadow(0 13px 10px var(--art-shadow));
+  animation: float-in 0.75s ease-out;
+}
+@keyframes float-in {
+  from {
+    transform: translateY(10px);
+  }
+}
+@media (48rem <= width <= 65rem) {
+  .hero {
+    grid-template-columns: 56% 44%;
+    min-height: 32rem;
+  }
+  .actions {
+    gap: 0.6rem;
+  }
+  .actions a {
+    padding-inline: 0.88rem;
+    font-size: 0.86rem;
+  }
+  .illustration {
+    width: 124%;
+    margin-left: -11%;
+  }
+  h1 {
+    font-size: 6.25vw;
+  }
+}
+@media (width < 48rem) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 3.35rem 1.25rem;
+    gap: 2.25rem;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 12.25vw, 4.35rem);
+    margin-block: 1.15rem;
+  }
+  .role {
+    font-size: clamp(1.085rem, 4.78vw, 1.45rem);
+  }
+  .illustration {
+    width: min(106%, 28rem);
+    justify-self: center;
+    margin: 0;
+  }
+  .actions {
+    margin-top: 1.75rem;
+    gap: 0.65rem;
+  }
+  .actions a {
+    padding-inline: 1rem;
+    font-size: 0.88rem;
+    gap: 0.55rem;
+  }
+}
+@media (max-width: 27.5rem) {
+  .actions a {
+    font-size: 0.815rem;
+    padding-inline: 0.64rem;
+    gap: 0.42rem;
+  }
+  .actions svg {
+    width: 16px;
+  }
+}
+@media (width < 23rem) {
+  .actions a {
+    width: 100%;
+  }
+}
