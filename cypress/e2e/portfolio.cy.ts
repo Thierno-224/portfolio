@@ -54,6 +54,14 @@ describe('Parcours recruteur', () => {
     });
   });
 
+  it('présente un portrait accessible dès l’accueil', () => {
+    visitPortfolio();
+    cy.get('#accueil img')
+      .should('be.visible')
+      .and('have.attr', 'alt', 'Portrait de Thierno Mawiatou Bah');
+    cy.get('#accueil img').should('have.prop', 'naturalWidth').and('be.greaterThan', 0);
+  });
+
   it('charge les polices locales et les illustrations', () => {
     visitPortfolio();
     cy.document().then(async (doc) => {
