@@ -26,35 +26,110 @@ export const skillGroups = [
   },
 ] as const;
 
+interface ProjectImage {
+  readonly src: string;
+  readonly alt: string;
+}
+
 export interface Project {
+  readonly id: string;
   readonly name: string;
+  readonly category: string;
   readonly description: string;
   readonly tags: readonly string[];
-  readonly artwork: string;
+  readonly images: readonly ProjectImage[];
+  readonly detailImage?: ProjectImage;
+  readonly contribution: string;
+  readonly question: string;
+  readonly solution: string;
   readonly repository?: string;
-  readonly demo?: string;
+  readonly resource?: { readonly label: string; readonly url: string };
 }
+
+const mondeDeDev = `${profile.github}/Monde-de-dev`;
+const coworking = `${profile.github}/coworking`;
+const microCrm = `${profile.github}/fullstack-devops-pipeline`;
 
 export const projects: readonly Project[] = [
   {
-    name: 'Coworking Booking',
-    description: 'Une application full-stack pour réserver un espace de coworking.',
-    tags: ['Full-stack', 'Réservation'],
-    artwork: 'images/booking.webp',
-  },
-  {
+    id: 'monde-de-dev',
     name: 'Monde de Dev',
+    category: 'Application full-stack',
     description:
-      'Un réseau social thématique avec une interface Angular et un backend Java développé avec Spring Boot.',
-    tags: ['Java', 'Spring Boot', 'Angular'],
-    artwork: 'images/community.webp',
+      'Un réseau social où les développeurs suivent des thèmes, publient des articles et échangent dans les commentaires.',
+    tags: ['Java 21', 'Spring Boot', 'Angular 20', 'MySQL'],
+    images: [
+      {
+        src: 'images/projets/monde-de-dev.webp',
+        alt: 'Fil d’articles sur Angular et Spring Boot avec tri par date.',
+      },
+    ],
+    detailImage: {
+      src: 'images/projets/discussion.webp',
+      alt: 'Discussion sous un article sur Spring Boot, avec un champ pour répondre.',
+    },
+    contribution:
+      'Dans le cadre du parcours Java / Angular d’OpenClassrooms, j’ai relié l’interface Angular à une API Spring Boot protégée par Spring Security et JWT. Les tests Cypress couvrent notamment les abonnements, la publication et les commentaires.',
+    question: 'Comment personnaliser le fil d’articles ?',
+    solution:
+      'L’API récupère les thèmes suivis par le lecteur. Spring Data JPA filtre les articles sur ces thèmes, les trie par date et les renvoie par pages. Sans abonnement, le lecteur reçoit un fil vide.',
+    repository: mondeDeDev,
+    resource: {
+      label: 'Voir le filtrage des articles',
+      url: `${mondeDeDev}/blob/main/back/src/main/java/com/openclassrooms/mddapi/article/service/ArticleService.java`,
+    },
   },
   {
-    name: 'MicroCRM',
+    id: 'coworking',
+    name: 'Coworking Booking',
+    category: 'API REST',
     description:
-      'Industrialisation d’une application full-stack avec Docker, une chaîne CI/CD et des analyses de sécurité.',
-    tags: ['Docker', 'CI/CD', 'Sécurité'],
-    artwork: 'images/crm.webp',
+      'Une API qui vérifie la disponibilité d’une salle, détecte les conflits de créneaux et calcule le prix de la réservation.',
+    tags: ['Java 17', 'Spring Boot', 'JPA', 'MySQL'],
+    images: [
+      {
+        src: 'images/projets/creneaux.svg',
+        alt: 'Exemple pour une salle réservée de 9 h à 11 h. Le créneau de 10 h à 12 h est refusé, celui de 11 h à 12 h 30 est accepté.',
+      },
+    ],
+    contribution:
+      'J’ai développé la réservation par créneau et la gestion des salles côté administration. À la création, le service vérifie la durée minimale d’une heure et la disponibilité de la salle, puis calcule le prix à la minute.',
+    question: 'Peut-on réserver dès la fin du créneau précédent ?',
+    solution:
+      'Oui. Pour une salle réservée de 9 h à 11 h, une demande de 10 h à 12 h est refusée. Une demande qui commence à 11 h est acceptée. La requête JPA utilise des comparaisons strictes pour distinguer ces deux cas.',
+    repository: coworking,
+    resource: {
+      label: 'Rejouer le scénario avec curl',
+      url: `${coworking}#parcours-avec-curl`,
+    },
+  },
+  {
+    id: 'microcrm',
+    name: 'MicroCRM',
+    category: 'DevOps et CI/CD',
+    description:
+      'Une chaîne de livraison qui teste les deux parties d’un CRM, analyse le code et publie les images Docker.',
+    tags: ['Docker', 'GitHub Actions', 'SonarQube Cloud'],
+    images: [
+      {
+        src: 'images/projets/microcrm-1.webp',
+        alt: 'Liste des contacts et des organisations de MicroCRM.',
+      },
+      {
+        src: 'images/projets/microcrm-2.webp',
+        alt: 'Formulaire de modification d’un contact dans MicroCRM.',
+      },
+    ],
+    contribution:
+      'Sur l’application fournie par OpenClassrooms, j’ai automatisé les tests du frontend et du backend avec GitHub Actions, configuré l’analyse de qualité et de sécurité avec SonarQube Cloud et centralisé les journaux avec la suite ELK.',
+    question: 'Quand les images Docker sont-elles publiées ?',
+    solution:
+      'Les tests du frontend et du backend s’exécutent en parallèle. Leurs rapports alimentent l’analyse SonarQube. Sur la branche principale, une fois cette étape réussie, le workflow publie les images AMD64 et ARM64 dans GitHub Container Registry.',
+    repository: microCrm,
+    resource: {
+      label: 'Voir le pipeline GitHub Actions',
+      url: `${microCrm}/actions/workflows/ci.yml`,
+    },
   },
 ];
 

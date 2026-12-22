@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="424" viewBox="0 0 880 424" font-family="Inter, Arial, sans-serif">
+  <title>Exemple de réservation de la salle Atlas</title>
+  <desc>La salle est réservée de 9 h à 11 h. Une demande de 10 h à 12 h est refusée. Une demande de 11 h à 12 h 30 est acceptée.</desc>
+  <path fill="#fff" d="M0 0h880v424H0z"/>
+  <g fill="#152037" font-size="32" font-weight="700">
+    <text x="48" y="58">Salle Atlas</text>
+    <text x="830" y="56" text-anchor="end" fill="#546275" font-size="24" font-weight="500">Exemple de créneaux</text>
+  </g>
+  <path d="M48 84H832" stroke="#e9ebf2" stroke-width="2"/>
+  <g fill="#44546e" font-size="24" font-weight="500" text-anchor="middle">
+    <text x="76" y="132">9 h</text><text x="258" y="132">10 h</text><text x="440" y="132">11 h</text>
+    <text x="622" y="132">12 h</text><text x="804" y="132">13 h</text>
+  </g>
+  <path d="M76 155V385M258 155V385M440 155V385M622 155V385M804 155V385" stroke="#d6dbe7" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="76" y="155" width="364" height="64" fill="#e8e7ff" rx="14"/>
+  <rect x="258" y="237" width="364" height="64" fill="#ffe5e5" rx="14"/>
+  <rect x="440" y="319" width="273" height="64" fill="#c9f5ea" rx="14"/>
+  <g font-size="26" font-weight="600">
+    <text x="146" y="196" fill="#4139ae">Déjà réservé</text>
+    <text x="328" y="278" fill="#a02a3b">Chevauchement</text>
+    <text x="510" y="360" fill="#046858">Disponible</text>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#5145d2"><circle cx="116" cy="187" r="14"/><path d="M116 179v9l6 3"/></g>
+    <path d="M289 260l18 18m0-18-18 18" stroke="#bc3449"/>
+    <path d="M469 351l8 8 15-17" stroke="#07755e"/>
+  </g>
+</svg>

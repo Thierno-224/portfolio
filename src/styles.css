@@ -191,3 +191,7 @@
     transition: none !important;
   }
 }
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}
