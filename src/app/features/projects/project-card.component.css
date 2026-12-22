@@ -1,0 +1,82 @@
+:host {
+  --tint: var(--lavender);
+  min-width: 0;
+}
+:host(:nth-child(2)) {
+  --tint: var(--peach);
+}
+:host(:nth-child(3)) {
+  --tint: var(--mint);
+}
+.visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+  overflow: hidden;
+  background: linear-gradient(
+    130deg,
+    var(--tint),
+    color-mix(in srgb, var(--tint) 48%, var(--surface))
+  );
+  aspect-ratio: 1.94;
+}
+.visual img {
+  width: 84%;
+  border-radius: 0.65rem;
+  box-shadow:
+    0 12px 30px -8px #19154040,
+    0 2px 6px #1915400a;
+  transition: transform 0.3s;
+}
+.visual img:not(:only-child) {
+  align-self: flex-start;
+  width: 32%;
+  margin-top: 6%;
+  border: 3px solid #2e3139;
+  border-radius: 8% / 4%;
+}
+.visual img + img:last-child {
+  margin-top: 12%;
+}
+.actions {
+  margin-top: auto;
+}
+@media (hover: hover) {
+  article:hover .visual img {
+    transform: translateY(-4px);
+  }
+}
+@media (width >= 48rem) {
+  :host(:first-child) article {
+    flex-direction: row;
+  }
+  :host(:first-child) .visual {
+    flex: 0 0 51%;
+    aspect-ratio: auto;
+  }
+  :host(:first-child) .summary {
+    padding: clamp(1.75rem, 3.2vw, 3rem);
+  }
+  :host(:first-child) article h3 {
+    font-size: clamp(1.75rem, 2.45vw, 2.125rem);
+    line-height: 1.16;
+  }
+  :host(:first-child) .actions {
+    margin-top: 0;
+  }
+}
+dialog {
+  width: min(94vw, 43rem);
+  max-width: 94vw;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  scroll-padding-top: 5rem;
+}
+dialog::backdrop {
+  background: #070e24a6;
+}
+dialog img:not(:only-child) {
+  width: min(47%, 9.5rem);
+}

@@ -8,11 +8,15 @@ Développeur full-stack basé à Lyon, je présente ici mes projets Java et Angu
 
 ## Projets présentés
 
-| Projet            | Sujet                                                                                     |
-| ----------------- | ----------------------------------------------------------------------------------------- |
-| Coworking Booking | Application full-stack pour réserver des espaces de coworking.                            |
-| Monde de Dev      | Réseau social thématique développé avec Java, Spring Boot et Angular.                     |
-| MicroCRM          | Industrialisation d’une application full-stack avec Docker, CI/CD et analyse de sécurité. |
+[Voir la section Projets](docs/projets.webp)
+
+| Projet et dépôt                                                      | Point technique illustré                                                                                                           |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [Monde de Dev](https://github.com/Thierno-224/Monde-de-dev)          | Fil d’articles filtré par abonnement et trié par date avec Angular 20, Java 21 et Spring Boot.                                     |
+| [Coworking Booking](https://github.com/Thierno-224/coworking)        | API REST Java 17 et Spring Boot. Détection des chevauchements de créneaux et tarification à la minute.                             |
+| [MicroCRM](https://github.com/Thierno-224/fullstack-devops-pipeline) | Tests, analyse SonarQube Cloud et publication d’images Docker avec GitHub Actions pour une application fournie par OpenClassrooms. |
+
+Chaque fiche décrit ma contribution et explique un choix technique. Elle renvoie au code, à un scénario reproductible ou au pipeline du projet.
 
 ## Démarrer en local
 
@@ -63,7 +67,7 @@ Les composants sont autonomes. Angular 22 utilise `OnPush` par défaut. Les sign
 
 Le fichier [core/portfolio.data.ts](src/app/core/portfolio.data.ts) centralise le profil, les coordonnées, les compétences, les projets et la formation. Le [référencement](src/app/core/seo.ts) réutilise ces données au moment de la compilation.
 
-- **Projets** — Ajouter une entrée à `projects` avec un nom unique et une image dans [public/images](public/images). La carte affiche les liens `repository` et `demo` uniquement s’ils sont renseignés.
+- **Projets** — Ajouter une entrée à `projects` avec un identifiant unique. Le premier projet occupe toute la largeur sur grand écran. Renseigner `images` avec un visuel ou deux captures mobiles et leurs textes alternatifs dans [public/images/projets](public/images/projets). La fiche reprend les visuels de la carte sauf si `detailImage` est définie. Les liens `repository` et `resource` sont facultatifs.
 - **Formation et certifications** — Compléter `education` avec `title`, `institution`, `period` et, si disponible, `credentialUrl`. La section et son lien de navigation apparaissent dès la première entrée. Le CSS renumérote les titres automatiquement.
 - **CV** — Remplacer [le PDF](public/documents/cv-thierno-mawiatou-bah.pdf) en conservant son nom pour actualiser les trois accès. Le document est indépendant des données du site. En cas de changement de coordonnées, actualiser aussi les assertions du [parcours Cypress](cypress/e2e/portfolio.cy.ts).
 - **Pictogrammes** — Pour ajouter une icône, déclarer son symbole dans [icons.svg](public/images/icons.svg) et son identifiant dans [IconName](src/app/shared/icon.component.ts). Les icônes sont décoratives. Chaque bouton sans texte doit garder un nom accessible.
@@ -72,7 +76,7 @@ Le fichier [core/portfolio.data.ts](src/app/core/portfolio.data.ts) centralise l
 
 Le site suit le thème du système jusqu’au premier choix manuel. Le navigateur restaure la préférence depuis `localStorage` avant le premier affichage. Supprimer la clé `theme` et recharger la page pour revenir au choix automatique.
 
-Un lien d’évitement précède la navigation. Échap ferme le menu mobile et rend le focus à son bouton. Le site respecte `prefers-reduced-motion`. Le lien de contact ouvre la messagerie et reste accessible si le navigateur refuse l’accès au presse-papiers. Les polices Inter et JetBrains Mono sont servies localement.
+Un lien d’évitement précède la navigation. Échap ferme le menu mobile ou la fiche ouverte et rend le focus au bouton d’origine. Les fiches utilisent le [dialogue HTML natif](src/app/features/projects/project-card.component.html), qui assure la navigation au clavier sans bibliothèque supplémentaire. Le site respecte `prefers-reduced-motion`. Le lien de contact ouvre la messagerie et reste accessible si le navigateur refuse l’accès au presse-papiers. Les polices Inter et JetBrains Mono sont servies localement.
 
 ## Vérifier le projet
 
@@ -100,8 +104,8 @@ npm run e2e
 Le script de test démarre un serveur HTTP local sur un port libre, reprend le chemin de base inscrit dans le HTML, puis ferme le serveur à la fin de la session. Par défaut, Cypress utilise son navigateur Electron intégré. Pour utiliser un navigateur installé, lancer par exemple `E2E_BROWSER=chromium npm run e2e` dans un terminal compatible avec Bash.
 
 - **Vitest** vérifie les comportements des composants, notamment [les liens facultatifs des projets](src/app/features/projects/project-card.component.spec.ts), [la formation vide](src/app/features/education/education.component.spec.ts), [le refus d’accès au presse-papiers](src/app/features/contact/contact.component.spec.ts) et [les préférences de thème](src/app/core/header/theme-toggle.component.spec.ts).
-- **[Cypress](cypress/e2e/portfolio.cy.ts)** vérifie le HTML pré-rendu, le téléchargement du PDF, les coordonnées et la navigation de 320 à 2 560 pixels. Les scénarios couvrent aussi le retour du focus après Échap et le rechargement sur une ancre.
-- **axe-core** analyse les deux thèmes pendant les tests Cypress. Compléter ces vérifications automatiques par des essais au clavier, au zoom et au lecteur d’écran.
+- **[Cypress](cypress/e2e/portfolio.cy.ts)** vérifie le HTML pré-rendu, le téléchargement du PDF, les coordonnées et la navigation de 320 à 2 560 pixels. Les scénarios couvrent aussi l’ouverture et la fermeture d’une fiche au clavier, le retour du focus, les liens des dépôts sur mobile et le rechargement sur une ancre.
+- **axe-core** analyse les deux thèmes et la fiche de Monde de Dev pendant les tests Cypress. Compléter ces vérifications automatiques par des essais au clavier, au zoom et au lecteur d’écran.
 
 ## Build et référencement
 
@@ -129,6 +133,8 @@ Sur un envoi vers `main`, le job `deploy` publie l’artefact vérifié. Lui seu
 
 ## Crédits et contact
 
-Les illustrations des projets sont des représentations graphiques. Les pictogrammes proviennent de [Lucide](https://lucide.dev/) ([licences ISC et MIT](docs/lucide-LICENSE.txt)) et les logos Java, Angular et GitHub de [Devicon](https://devicon.dev/) ([licence MIT](docs/devicon-LICENSE.txt)). Le build regroupe les mentions des bibliothèques et des polices dans `licenses.txt`.
+Les captures de Monde de Dev proviennent de l’application lancée localement avec le [jeu de données des tests E2E](https://github.com/Thierno-224/Monde-de-dev/blob/main/back/src/main/resources/sql/data-e2e.sql). Le [schéma de Coworking](public/images/projets/creneaux.svg) illustre la règle de réservation de l’API. Les [captures de MicroCRM](https://github.com/Thierno-224/fullstack-devops-pipeline/tree/main/misc/screenshots) montrent l’application utilisée pour le travail d’industrialisation.
+
+Les pictogrammes proviennent de [Lucide](https://lucide.dev/) ([licences ISC et MIT](docs/lucide-LICENSE.txt)) et les logos Java, Angular et GitHub de [Devicon](https://devicon.dev/) ([licence MIT](docs/devicon-LICENSE.txt)). Le build regroupe les mentions des bibliothèques et des polices dans `licenses.txt`.
 
 **Thierno Mawiatou Bah** · Lyon, France · [E-mail](mailto:thiernomawiatoubah99@gmail.com) · [GitHub](https://github.com/Thierno-224)

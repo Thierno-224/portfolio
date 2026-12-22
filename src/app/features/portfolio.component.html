@@ -41,9 +41,9 @@
   <section id="projets" tabindex="-1" class="band">
     <div class="page-width section-space">
       <h2 class="section-title">Projets</h2>
-      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
         @for (project of projects; track project.name) {
-          <app-project-card [project]="project" />
+          <app-project-card class="first:md:col-span-2" [project]="project" />
         }
       </div>
     </div>

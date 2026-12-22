@@ -12,7 +12,7 @@ describe('Contenu du portfolio', () => {
   });
 
   it('présente les projets dans l’ordre choisi', () => {
-    const titles = page.querySelectorAll('#projets h3');
+    const titles = page.querySelectorAll('#projets article h3');
     expect(Array.from(titles, (title) => title.textContent)).toEqual(projects.map((p) => p.name));
   });
 
