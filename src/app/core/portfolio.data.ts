@@ -82,25 +82,29 @@ export const projects: readonly Project[] = [
   {
     id: 'coworking',
     name: 'Coworking Booking',
-    category: 'API REST',
+    category: 'Application full-stack',
     description:
-      'Une API qui vérifie la disponibilité d’une salle, détecte les conflits de créneaux et calcule le prix de la réservation.',
-    tags: ['Java 17', 'Spring Boot', 'JPA', 'MySQL'],
+      'Choisir une salle, voir les créneaux libres et connaître le prix avant de confirmer sa réservation.',
+    tags: ['Java 17', 'Spring Boot', 'Angular 20', 'MySQL'],
     images: [
       {
-        src: 'images/projets/creneaux.svg',
-        alt: 'Exemple pour une salle réservée de 9 h à 11 h. Le créneau de 10 h à 12 h est refusé, celui de 11 h à 12 h 30 est accepté.',
+        src: 'images/projets/coworking.webp',
+        alt: 'Écran de réservation de la salle Atlas. Le créneau choisi de 11 h à 12 h 30 coûte 22,50 €.',
       },
     ],
+    detailImage: {
+      src: 'images/projets/creneaux.svg',
+      alt: 'Pour une salle réservée de 9 h à 11 h, le créneau de 10 h à 12 h est refusé. Celui de 11 h à 12 h 30 est accepté.',
+    },
     contribution:
-      'J’ai développé la réservation par créneau et la gestion des salles côté administration. À la création, le service vérifie la durée minimale d’une heure et la disponibilité de la salle, puis calcule le prix à la minute.',
-    question: 'Peut-on réserver dès la fin du créneau précédent ?',
+      'J’ai relié le formulaire Angular à une API Spring Boot. Le formulaire actualise la durée et le prix à chaque changement d’horaire. À la confirmation, l’API vérifie à nouveau la disponibilité et calcule le montant à la minute.',
+    question: 'Que se passe-t-il si deux personnes réservent en même temps ?',
     solution:
-      'Oui. Pour une salle réservée de 9 h à 11 h, une demande de 10 h à 12 h est refusée. Une demande qui commence à 11 h est acceptée. La requête JPA utilise des comparaisons strictes pour distinguer ces deux cas.',
+      'Pendant la confirmation, une transaction verrouille la salle dans MySQL. La seconde demande attend, puis vérifie les horaires déjà enregistrés. Si les créneaux se chevauchent, l’interface recharge les disponibilités pour proposer un autre horaire.',
     repository: coworking,
     resource: {
-      label: 'Rejouer le scénario avec curl',
-      url: `${coworking}#parcours-avec-curl`,
+      label: 'Code du frontend Angular',
+      url: `${profile.github}/coworking-frontend`,
     },
   },
   {

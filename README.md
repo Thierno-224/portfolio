@@ -10,11 +10,11 @@ Développeur full-stack basé à Lyon, je présente ici mes projets Java et Angu
 
 [Voir la section Projets](docs/projets.webp)
 
-| Projet et dépôt                                                      | Point technique illustré                                                                                                           |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [Monde de Dev](https://github.com/Thierno-224/Monde-de-dev)          | Fil d’articles filtré par abonnement et trié par date avec Angular 20, Java 21 et Spring Boot.                                     |
-| [Coworking Booking](https://github.com/Thierno-224/coworking)        | API REST Java 17 et Spring Boot. Détection des chevauchements de créneaux et tarification à la minute.                             |
-| [MicroCRM](https://github.com/Thierno-224/fullstack-devops-pipeline) | Tests, analyse SonarQube Cloud et publication d’images Docker avec GitHub Actions pour une application fournie par OpenClassrooms. |
+| Projet et dépôt                                                      | Point technique illustré                                                                                                                          |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Monde de Dev](https://github.com/Thierno-224/Monde-de-dev)          | Fil d’articles filtré par abonnement et trié par date avec Angular 20, Java 21 et Spring Boot.                                                    |
+| [Coworking Booking](https://github.com/Thierno-224/coworking)        | [Interface Angular](https://github.com/Thierno-224/coworking-frontend) et API Spring Boot. Réservations concurrentes et tarification à la minute. |
+| [MicroCRM](https://github.com/Thierno-224/fullstack-devops-pipeline) | Tests, analyse SonarQube Cloud et publication d’images Docker avec GitHub Actions pour une application fournie par OpenClassrooms.                |
 
 Chaque fiche décrit ma contribution et explique un choix technique. Elle renvoie au code, à un scénario reproductible ou au pipeline du projet.
 
@@ -133,7 +133,7 @@ Sur un envoi vers `main`, le job `deploy` publie l’artefact vérifié. Lui seu
 
 ## Crédits et contact
 
-Les captures de Monde de Dev proviennent de l’application lancée localement avec le [jeu de données des tests E2E](https://github.com/Thierno-224/Monde-de-dev/blob/main/back/src/main/resources/sql/data-e2e.sql). Le [schéma de Coworking](public/images/projets/creneaux.svg) illustre la règle de réservation de l’API. Les [captures de MicroCRM](https://github.com/Thierno-224/fullstack-devops-pipeline/tree/main/misc/screenshots) montrent l’application utilisée pour le travail d’industrialisation.
+Les captures de Monde de Dev proviennent de l’application lancée localement avec le [jeu de données des tests E2E](https://github.com/Thierno-224/Monde-de-dev/blob/main/back/src/main/resources/sql/data-e2e.sql). La [capture de Coworking](public/images/projets/coworking.webp) provient de l’application Angular reliée à l’API avec une salle de démonstration. Le [schéma de Coworking](public/images/projets/creneaux.svg) illustre la règle de réservation de l’API. Les [captures de MicroCRM](https://github.com/Thierno-224/fullstack-devops-pipeline/tree/main/misc/screenshots) montrent l’application utilisée pour le travail d’industrialisation.
 
 Les pictogrammes proviennent de [Lucide](https://lucide.dev/) ([licences ISC et MIT](docs/lucide-LICENSE.txt)) et les logos Java, Angular et GitHub de [Devicon](https://devicon.dev/) ([licence MIT](docs/devicon-LICENSE.txt)). Le build regroupe les mentions des bibliothèques et des polices dans `licenses.txt`.
 
