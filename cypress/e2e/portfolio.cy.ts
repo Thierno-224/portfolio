@@ -148,6 +148,13 @@ describe('Parcours recruteur', () => {
           'href',
           'https://github.com/Thierno-224/' + repo,
         );
+        if (repo === 'coworking') {
+          cy.contains('a', 'Code du frontend Angular').should(
+            'have.attr',
+            'href',
+            'https://github.com/Thierno-224/coworking-frontend',
+          );
+        }
         cy.get('button[aria-label="Fermer la fiche"]').click();
       });
       cy.get('dialog[open]').should('not.exist');
