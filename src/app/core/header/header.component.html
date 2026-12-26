@@ -10,8 +10,8 @@
       <span>{{ profile.initials }}<span class="text-accent">.</span></span>
     </a>
     <div class="controls flex items-center gap-1">
-      <app-github-link [profile]="profile" />
-      <span class="mx-1.5 h-5 w-px bg-line" aria-hidden="true"></span>
+      <app-social-links />
+      <span class="mx-1.5 hidden h-5 w-px bg-line sm:block" aria-hidden="true"></span>
       <app-theme-toggle />
       <button
         #menuButton

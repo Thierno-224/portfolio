@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { profile } from '../../core/portfolio.data';
-import { GithubLinkComponent } from '../../shared/github-link.component';
+import { SocialLinksComponent } from '../../shared/social-links.component';
 import { IconComponent } from '../../shared/icon.component';
 
 @Component({
   selector: 'app-contact',
-  imports: [IconComponent, GithubLinkComponent],
+  imports: [IconComponent, SocialLinksComponent],
   template: `
     <section id="contact" tabindex="-1" class="band">
       <div class="page-width section-space">
@@ -30,7 +30,7 @@ import { IconComponent } from '../../shared/icon.component';
               <svg [appIcon]="status() === 'success' ? 'check' : 'copy'" class="size-[18px]"></svg>
             </button>
           </div>
-          <app-github-link [profile]="profile" [withText]="true" />
+          <app-social-links [withText]="true" />
         </div>
         <p role="status" class="mt-2 text-sm text-muted">
           @if (status() === 'success') {

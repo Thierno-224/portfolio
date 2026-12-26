@@ -8,14 +8,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { profile } from '../portfolio.data';
-import { GithubLinkComponent } from '../../shared/github-link.component';
+import { SocialLinksComponent } from '../../shared/social-links.component';
 import { IconComponent } from '../../shared/icon.component';
 import { currentSection, navigation } from './navigation';
 import { ThemeToggleComponent } from './theme-toggle.component';
 
 @Component({
   selector: 'app-header',
-  imports: [IconComponent, ThemeToggleComponent, GithubLinkComponent],
+  imports: [IconComponent, ThemeToggleComponent, SocialLinksComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
   host: {

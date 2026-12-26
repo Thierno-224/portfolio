@@ -25,11 +25,14 @@ describe('Navigation du portfolio', () => {
     expect(!!page.querySelector('#formation')).toBe(visible);
   });
 
-  it('utilise le même profil GitHub dans le menu et le contact', () => {
+  it('relie le menu et le contact aux profils GitHub et LinkedIn', () => {
     for (const section of ['header', '#contact']) {
-      const link = page.querySelector(`${section} a[href^="https:"]`);
-      expect(link?.getAttribute('href')).toBe(profile.github);
-      expect(link?.getAttribute('rel')).toContain('noopener');
+      for (const url of [profile.github, profile.linkedin]) {
+        const link = page.querySelector(`${section} a[href="${url}"]`);
+        expect(link?.getAttribute('aria-label')).toContain(profile.name);
+        expect(link?.getAttribute('target')).toBe('_blank');
+        expect(link?.getAttribute('rel')).toContain('noopener');
+      }
     }
   });
 });

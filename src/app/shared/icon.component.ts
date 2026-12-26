@@ -11,6 +11,7 @@ export type IconName =
   | 'file-text'
   | 'github'
   | 'layers'
+  | 'linkedin'
   | 'mail'
   | 'map-pin'
   | 'menu'

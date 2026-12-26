@@ -5,7 +5,7 @@ import { profile } from './portfolio.data';
 export function setMetadata(): void {
   const document = inject(DOCUMENT);
   const meta = inject(Meta);
-  const { name, city, countryCode, github, role, stack } = profile;
+  const { name, city, countryCode, github, linkedin, role, stack } = profile;
   const jobTitle = `${role} ${stack}`;
   const title = `${name} | ${jobTitle} à ${city}`;
   const description = `Découvrez les projets de ${name}, développeur full-stack à ${city}. Java, Spring Boot, Angular, Docker et CI/CD. CV et coordonnées.`;
@@ -25,7 +25,7 @@ export function setMetadata(): void {
     '@type': 'Person',
     name,
     jobTitle,
-    sameAs: [github],
+    sameAs: [github, linkedin],
     address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: countryCode },
   }).replaceAll('<', '\\u003c');
   document.head.appendChild(data);

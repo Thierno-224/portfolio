@@ -13,6 +13,7 @@ export const profile = {
   countryCode: 'FR',
   email: 'thiernomawiatoubah99@gmail.com',
   github: 'https://github.com/Thierno-224',
+  linkedin: 'https://www.linkedin.com/in/thierno-mawiatou-bah-690796271/',
   resume: 'documents/cv-thierno-mawiatou-bah.pdf',
 } as const;
 

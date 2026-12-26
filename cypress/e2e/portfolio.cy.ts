@@ -198,11 +198,11 @@ describe('Parcours recruteur', () => {
     visitPortfolio();
     cy.get('nav a[href="#contact"]').click();
     cy.get('#contact a[href^="mailto:"]').should('have.attr', 'href', 'mailto:' + email);
-    cy.get('#contact a[href^="https:"]').should(
-      'have.attr',
-      'href',
-      'https://github.com/Thierno-224',
-    );
+    const github = 'https://github.com/Thierno-224';
+    const linkedin = 'https://www.linkedin.com/in/thierno-mawiatou-bah-690796271/';
+    cy.contains('#contact a', 'GitHub').should('have.attr', 'href', github);
+    cy.contains('#contact a', 'LinkedIn').should('have.attr', 'href', linkedin);
+    cy.get(`header a[href="${linkedin}"]`).should('be.visible');
   });
 
   it('confirme la copie de l’adresse de contact', () => {

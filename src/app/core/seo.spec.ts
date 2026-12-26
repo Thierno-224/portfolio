@@ -9,7 +9,7 @@ it('met à jour les métadonnées sans dupliquer les éléments pré-rendus', ()
   expect(document.head.querySelectorAll('meta[property="og:title"]')).toHaveLength(1);
   expect(document.head.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(1);
   const schema = JSON.parse(document.getElementById('profile-schema')!.textContent!);
-  expect(schema.sameAs).toEqual([profile.github]);
+  expect(schema.sameAs).toEqual([profile.github, profile.linkedin]);
   expect(schema.address.addressLocality).toBe(profile.city);
   expect(schema.name).toBe(profile.name);
 });
