@@ -6,7 +6,10 @@
       class="inline-flex items-center gap-2 text-[1.65rem] font-extrabold tracking-[-.065em]"
       aria-label="{{ profile.initials }}. {{ profile.name }}, accueil"
     >
-      <svg appIcon="code-xml" class="size-[34px] stroke-[2.6] text-accent"></svg>
+      <svg
+        appIcon="code-xml"
+        class="hidden size-[34px] stroke-[2.6] text-accent min-[23rem]:block"
+      ></svg>
       <span>{{ profile.initials }}<span class="text-accent">.</span></span>
     </a>
     <div class="controls flex items-center gap-1">
